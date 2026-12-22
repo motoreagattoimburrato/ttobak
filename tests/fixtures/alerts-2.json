@@ -1,0 +1,1 @@
+[{"labels": {"alertname": "DiskFillingUp", "namespace": "db", "persistentvolumeclaim": "data-replica-2", "severity": "critical"}, "annotations": {"summary": "Volume will be full in 4 days."}, "startsAt": "2026-12-17T10:38:00Z", "fingerprint": "b1"}]

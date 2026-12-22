@@ -1,0 +1,29 @@
+# ttobak with Docker Compose — local use only.
+#
+#   ./ttobak.sh docker up        build, start, copy your notes into the volume   (PowerShell: .\ttobak.ps1 docker up)
+#   ./ttobak.sh docker sync      copy them again (a clean mirror: deletions included)
+#   ./ttobak.sh docker watch     copy them at every change while you work (Ctrl+C to stop)
+#   ./ttobak.sh docker down      stop (the volume keeps the last copy; `docker compose down -v` deletes it)
+#
+# No bind mounts on purpose: the container gets a COPY of the notes in the named volume ttobak-data,
+# never a window on your disk. The copy is a tar stream run as the container's own user.
+name: ttobak
+
+services:
+  ttobak:
+    build: .
+    image: ttobak:local
+    ports:
+      - "127.0.0.1:${TTOBAK_PORT:-8888}:8888"   # never drop the 127.0.0.1 prefix
+    volumes:
+      - ttobak-data:/data
+    read_only: true                               # the program never writes; /data is the only writable place
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+volumes:
+  ttobak-data:

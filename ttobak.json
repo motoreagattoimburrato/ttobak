@@ -1,0 +1,13 @@
+{
+  "title": "Things to do",
+  "subtitle": "또박또박 할 일",
+  "lang": "en",
+  "notes_dir": "examples",
+  "inbox_dir": "inbox",
+  "sections": [
+    { "key": "alert",  "name": "Alerts",      "icon": "bell",     "compact": true, "seen": true },
+    { "key": "chat",   "name": "From chats",  "icon": "chat" },
+    { "key": "ticket", "name": "Tickets",     "icon": "ticket" },
+    { "key": "email",  "name": "Emails",      "icon": "envelope", "compact": true }
+  ]
+}

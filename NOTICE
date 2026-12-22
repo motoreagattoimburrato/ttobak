@@ -1,0 +1,44 @@
+ttobak
+Copyright (c) 2026 motoreagattoimburrato (Luca Capanna)
+Licensed under the MIT License (see LICENSE).
+
+This file lists the people and works that inspired ttobak and the third-party
+material it uses. ttobak is not affiliated with or endorsed by any of them.
+
+
+INSPIRATION
+-----------
+
+The look of ttobak (handwritten titles, pastel colours, small doodles on the
+page) is inspired by the Korean handwriting artist and YouTuber 또딴 (Ddoddan,
+최정미), who teaches neat, cute handwriting in her videos and books.
+No text, drawing or font of hers is included in this project: all the
+drawings in site/assets/ were made from scratch for ttobak.
+
+  YouTube channel
+    또딴 — https://www.youtube.com/@ddoddan
+
+  Books (all published by 경향BP / Kyeonghyang BP, Seoul)
+    『또딴체 손글씨 — 귀엽게! 반듯하게! 어른스럽게! 나만의 글씨체 만들기』
+      ("Ddoddan-style handwriting: cute, neat and grown-up — make your own hand"),
+      2023, ISBN 978-89-6952-540-6
+    『또딴체 따라 쓰기 — 또박또박 몽글몽글 감성 충만 평생 손글씨 만들기』
+      ("Writing along in Ddoddan style"), 2025, ISBN 978-89-6952-611-3
+    『또딴체, 시를 담는 필사 — 3가지 필체로 따라 쓰는 서정시 36편』
+      ("Ddoddan style: copying poems — 36 lyric poems in three hands"),
+      2026, ISBN 978-89-6952-660-1
+
+  The project name comes from 또박또박 ("neatly, one stroke at a time"),
+  the word her books use for clear, tidy handwriting.
+
+
+THIRD-PARTY MATERIAL
+--------------------
+
+  Gaegu — designed by JIKJI SOFT
+    SIL Open Font License 1.1 — https://fonts.google.com/specimen/Gaegu
+  Gowun Dodum — designed by Yanghee Ryu
+    SIL Open Font License 1.1 — https://fonts.google.com/specimen/Gowun+Dodum
+
+  The fonts are loaded at run time from Google Fonts; they are not
+  redistributed in this repository.

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Source of docs/logo.png. Render it with a headless browser, for example:
+     msedge --headless --disable-gpu --hide-scrollbars --default-background-color=00000000
+            --window-size=760,240 --virtual-time-budget=4000 --screenshot=docs/logo.png docs/logo-lockup.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: transparent; }
+  .lockup { display: flex; align-items: center; gap: 18px; padding: 22px 30px; width: max-content; }
+  .lockup img { width: 190px; height: 190px; }
+  .word { font-family: "Gaegu", cursive; color: #5a4636; line-height: .9; }
+  .word b { display: block; font-size: 118px; font-weight: 700; letter-spacing: 1px; }
+  .word span { display: block; font-size: 40px; color: #8a7462; margin-left: 6px; }
+  .word i { font-style: normal; color: #f59a9a; }
+</style>
+</head>
+<body>
+  <div class="lockup">
+    <img src="../site/assets/logo.svg" alt="">
+    <div class="word"><b>ttobak<i>.</i></b><span>또박또박 · a tiny, cute to-do board</span></div>
+  </div>
+</body>
+</html>

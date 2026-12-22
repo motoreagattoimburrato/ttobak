@@ -1,0 +1,38 @@
+# ── your data: never in git ─────────────────────────────────────────────
+# real notes, raw items from the collectors, saved conversations
+notes/
+inbox/
+chats/
+# anything private: your own collectors, reports, drafts, configs
+local/
+private/
+*.local.*
+# what you changed from the page (title, subtitle, language)
+ttobak.prefs.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# ── Claude Code: only the ttobak skill is shared, the rest stays yours ───
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/ttobak/
+
+# ── generated ────────────────────────────────────────────────────────────
+site/data.js
+site/data.tmp
+ttobak-site/
+preview/
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ttobak</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <div class="ttl">
+      <img class="logo" src="assets/logo.svg" alt="">
+      <h1><span class="hl" id="title"></span></h1>
+      <span class="kr" id="subtitle"></span>
+      <img class="head-doodle" src="assets/doodles/cup.svg" alt="">
+    </div>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="head-right">
+    <nav class="chips" id="chips"></nav>
+    <label class="langsel"><span id="lang-l">🌐</span><select id="lang"></select></label>
+  </div>
+</header>
+
+<main id="sections"></main>
+
+<details class="bgbox" id="bgbox" hidden>
+  <summary id="bgsum"></summary>
+  <div class="board" id="bglist"></div>
+</details>
+
+<details class="donebox" id="donebox">
+  <summary id="donesum"></summary>
+  <div class="donelist" id="donelist"></div>
+</details>
+
+<p class="nodata" id="nodata" hidden>
+  No data yet. Run `python3 ttobak.py build` (or `serve`) in the repository folder.
+</p>
+
+<dialog id="dlg">
+  <div class="dlg-head">
+    <div><h2 id="dlg-t"></h2><small id="dlg-s"></small></div>
+    <button class="btn" id="dlg-x"></button>
+  </div>
+  <div class="dlg-body">
+    <p class="why" id="dlg-w"></p>
+    <pre id="dlg-o"></pre>
+  </div>
+</dialog>
+
+<img class="deco" src="assets/doodles/sparkle.svg" alt="" style="top:22px; right:46%; width:20px">
+<img class="deco" src="assets/doodles/heart.svg" alt="" style="top:12px; right:30px; width:22px">
+<img class="deco" src="assets/doodles/sparkle.svg" alt="" style="bottom:30px; left:44px; width:20px">
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

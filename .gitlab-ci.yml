@@ -1,0 +1,161 @@
+# ttobak — GitLab CI/CD
+#  test     unit tests + validation of the examples (every push and merge request)
+#  build    single-file binaries with PyInstaller (Linux, Windows; macOS optional) and an optional image
+#  release  on a tag (e.g. v0.1.0): binaries uploaded to the Generic Package Registry and a GitLab Release
+#
+# Runner tags below are the GitLab.com hosted runners; change them for self-managed runners.
+
+stages: [test, build, release]
+
+variables:
+  PYTHON_IMAGE: python:3.13-slim
+  PYINSTALLER_VERSION: "6.22.3"
+  PACKAGE_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/ttobak/${CI_COMMIT_TAG}"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+default:
+  interruptible: true
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+# ── test ───────────────────────────────────────────────────────────────────
+test:
+  stage: test
+  image: $PYTHON_IMAGE
+  script:
+    - python --version
+    - python -m unittest discover -s tests -v
+    - python ttobak.py check
+    - python ttobak.py build --out preview
+    - python -c "import json,sys; json.load(open('ttobak.json'))"
+  artifacts:
+    name: board-preview
+    paths: [preview/]
+    expire_in: 3 days
+
+# ── build ──────────────────────────────────────────────────────────────────
+.pyinstaller:
+  stage: build
+  needs: [test]
+  artifacts:
+    expire_in: 1 week
+
+binary:linux:
+  extends: .pyinstaller
+  image: $PYTHON_IMAGE
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends binutils > /dev/null
+    - pip install -q "pyinstaller==${PYINSTALLER_VERSION}"
+  script:
+    - rm -f site/data.js
+    - pyinstaller --onefile --clean --name ttobak --add-data "site:site" ttobak.py
+    - ./dist/ttobak --version
+    - ./dist/ttobak --config ttobak.json check
+    - mv dist/ttobak ttobak-linux-amd64
+    - sha256sum ttobak-linux-amd64 > ttobak-linux-amd64.sha256
+  artifacts:
+    paths: [ttobak-linux-amd64, ttobak-linux-amd64.sha256]
+
+binary:windows:
+  extends: .pyinstaller
+  tags: [saas-windows-medium-amd64]
+  before_script:
+    - choco install python313 -y --no-progress | Out-Null
+    - $env:Path = "C:\Python313;C:\Python313\Scripts;$env:Path"
+    - python -m pip install -q "pyinstaller==$env:PYINSTALLER_VERSION"
+  script:
+    - Remove-Item -ErrorAction SilentlyContinue site\data.js
+    - pyinstaller --onefile --clean --name ttobak --add-data "site:site" ttobak.py
+    - .\dist\ttobak.exe --version
+    - .\dist\ttobak.exe --config ttobak.json check
+    - Move-Item dist\ttobak.exe ttobak-windows-amd64.exe
+    - (Get-FileHash ttobak-windows-amd64.exe -Algorithm SHA256).Hash.ToLower() + "  ttobak-windows-amd64.exe" | Out-File -Encoding ascii ttobak-windows-amd64.exe.sha256
+  artifacts:
+    paths: [ttobak-windows-amd64.exe, ttobak-windows-amd64.exe.sha256]
+
+# macOS hosted runners need a Premium/Ultimate plan: manual and allowed to fail
+binary:macos:
+  extends: .pyinstaller
+  tags: [saas-macos-medium-m1]
+  image: macos-14-xcode-15
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+      allow_failure: true
+  script:
+    - python3 -m venv .venv && . .venv/bin/activate
+    - pip install -q "pyinstaller==${PYINSTALLER_VERSION}"
+    - rm -f site/data.js
+    - pyinstaller --onefile --clean --name ttobak --add-data "site:site" ttobak.py
+    - ./dist/ttobak --version
+    - mv dist/ttobak ttobak-macos-arm64
+    - shasum -a 256 ttobak-macos-arm64 > ttobak-macos-arm64.sha256
+  artifacts:
+    paths: [ttobak-macos-arm64, ttobak-macos-arm64.sha256]
+
+# optional container image in the project's registry (manual, or on tags)
+image:
+  stage: build
+  needs: [test]
+  image: docker:27
+  services: [docker:27-dind]
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: true
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - TAG="${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}"
+    - docker build -t "$CI_REGISTRY_IMAGE:$TAG" .
+    - docker push "$CI_REGISTRY_IMAGE:$TAG"
+    - if [ -n "$CI_COMMIT_TAG" ]; then docker tag "$CI_REGISTRY_IMAGE:$TAG" "$CI_REGISTRY_IMAGE:latest" && docker push "$CI_REGISTRY_IMAGE:latest"; fi
+
+# ── release (tags only) ────────────────────────────────────────────────────
+upload:
+  stage: release
+  image: curlimages/curl:latest
+  rules:
+    - if: $CI_COMMIT_TAG
+  needs: [binary:linux, binary:windows]
+  script:
+    - |
+      for f in ttobak-linux-amd64 ttobak-linux-amd64.sha256 ttobak-windows-amd64.exe ttobak-windows-amd64.exe.sha256; do
+        curl --fail --silent --show-error --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "$f" "${PACKAGE_URL}/$f"
+        echo "uploaded $f"
+      done
+
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - if: $CI_COMMIT_TAG
+  needs: [upload]
+  script:
+    - echo "Creating release $CI_COMMIT_TAG"
+  release:
+    tag_name: $CI_COMMIT_TAG
+    name: "ttobak $CI_COMMIT_TAG"
+    description: "Single-file binaries for Linux and Windows. Download, put it next to your ttobak.json and run `ttobak serve`."
+    assets:
+      links:
+        - name: ttobak-linux-amd64
+          url: "${PACKAGE_URL}/ttobak-linux-amd64"
+          link_type: package
+        - name: ttobak-windows-amd64.exe
+          url: "${PACKAGE_URL}/ttobak-windows-amd64.exe"
+          link_type: package
+        - name: checksums (Linux)
+          url: "${PACKAGE_URL}/ttobak-linux-amd64.sha256"
+          link_type: other
+        - name: checksums (Windows)
+          url: "${PACKAGE_URL}/ttobak-windows-amd64.exe.sha256"
+          link_type: other

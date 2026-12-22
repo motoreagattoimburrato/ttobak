@@ -1,0 +1,26 @@
+# The image holds the program only: your notes reach the container through `ttobak.sh docker sync`,
+# never through the build context (which may contain private folders and tokens).
+.git
+.claude
+notes/
+inbox/
+chats/
+local/
+private/
+*.local.*
+ttobak.prefs.json
+.env
+.env.*
+*.pem
+*.key
+*.crt
+site/data.js
+site/data.tmp
+ttobak-site/
+preview/
+dist/
+build/
+*.spec
+__pycache__/
+.venv/
+tests/
