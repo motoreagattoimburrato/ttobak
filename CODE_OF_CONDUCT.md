@@ -21,14 +21,13 @@ friendly, patient and safe for everyone, whatever their experience, background, 
 
 ## Scope
 
-This applies in every project space — issues, merge requests, discussions, chats — and when someone
+This applies in every project space — issues, pull requests, discussions, chats — and when someone
 represents the project elsewhere.
 
 ## Reporting
 
 If something happens to you or you see it happen, contact the maintainer privately
-(**motoreagattoimburrato**, through the private contact on the project's profile page or a
-confidential issue). Reports are handled discreetly; please include links or screenshots if you can.
+(**motoreagattoimburrato**, through the private contact on the project's profile page). Reports are handled discreetly; please include links or screenshots if you can.
 
 ## What happens next
 

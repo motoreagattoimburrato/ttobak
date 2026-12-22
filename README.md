@@ -553,19 +553,18 @@ python3 -m unittest discover -s tests -v     # unit tests (fixtures in tests/fix
 python3 ttobak.py check                      # the example notes are valid
 ```
 
-The GitLab pipeline in [`.gitlab-ci.yml`](.gitlab-ci.yml) has three stages:
+The GitHub Actions pipeline in [`.github/workflows/pipeline.yml`](.github/workflows/pipeline.yml)
+runs on pull requests, pushes to `main` and tags. It produces no build artifacts.
 
-| stage | job | when |
-|---|---|---|
-| test | `test`: unit tests, `check`, a static build of the examples kept as artifact | every pipeline |
-| build | `binary:linux`, `binary:windows`: PyInstaller one-file executables | every pipeline |
-| build | `binary:macos` | manual (macOS runners) |
-| build | `image`: Docker image pushed to the project's container registry | tags; manual on the default branch |
-| release | `upload`: binaries to the Generic Package Registry; `release`: GitLab release with links | tags `vX.Y.Z` |
+| job | what it does |
+|---|---|
+| `tests` | unit tests and `check` on Python 3.8 and 3.13 |
+| `lint` | ruff, `node --check`, shellcheck, PSScriptAnalyzer, hadolint, actionlint |
+| `security` | bandit on the Python code, gitleaks on the whole history |
+| `codeql` | CodeQL analysis of Python, JavaScript and the workflow |
+| `release` | tags `vX.Y.Z` only, when the other jobs pass: a GitHub Release with generated notes |
 
-To release: set `__version__` in `ttobak.py`, then `git tag v0.1.0 && git push --tags`. The Windows
-and macOS jobs use GitLab.com hosted runner tags (`saas-windows-medium-amd64`,
-`saas-macos-medium-m1`); on a self-managed GitLab change them to your runners' tags.
+To release: set `__version__` in `ttobak.py`, then `git tag v0.1.0 && git push --tags`.
 
 Building a binary by hand:
 
@@ -589,5 +588,8 @@ described in [SECURITY.md](SECURITY.md).
 ## Credits
 
 Inspired by the handwriting of 또딴 (Ddoddan) — see [NOTICE](NOTICE) for her books and channel and
-for the fonts used. All drawings are original. Code under the [MIT license](LICENSE),
+for the fonts used. All drawings and images are original and licensed under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): you may use them for non-commercial
+purposes only, and you must always credit the author (motoreagattoimburrato).
+Code under the [MIT license](LICENSE),
 © 2026 motoreagattoimburrato (Luca Capanna).

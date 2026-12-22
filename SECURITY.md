@@ -26,8 +26,7 @@ Only the latest release and the default branch receive fixes.
 
 Please **do not open a public issue**. Report it privately:
 
-- on GitLab, open a **confidential issue** in the project;
-- on GitHub, use **Security → Report a vulnerability** (private vulnerability reporting).
+- use **Security → Report a vulnerability** (private vulnerability reporting).
 
 Include the version (`ttobak --version`), your operating system, how to reproduce it, and the impact
 you see. Use invented data in the report. You will get an answer within 7 days; once a fix is
