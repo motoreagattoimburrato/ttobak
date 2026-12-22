@@ -112,7 +112,7 @@ Three ways to run it; all of them serve the board on <http://127.0.0.1:8888/>.
 Requirements: Python 3.8+ (Linux, macOS, WSL, or Windows with `py`). Git and Claude Code are optional.
 
 ```bash
-git clone https://github.com/<you>/ttobak.git && cd ttobak
+git clone https://github.com/motoreagattoimburrato/ttobak.git && cd ttobak
 python3 ttobak.py serve            # Windows: py ttobak.py serve
 ```
 
