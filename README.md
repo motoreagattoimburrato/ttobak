@@ -585,6 +585,12 @@ Bug fixes, collectors, doodles and translations are welcome: read [CONTRIBUTING.
 and the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems: please report them privately as
 described in [SECURITY.md](SECURITY.md).
 
+## Legal note
+
+ttobak is meant to run **locally, on your own machine**, with data you are allowed to handle.
+If you use it in Europe, the GDPR (and, when you connect an AI assistant, the EU AI Act) applies to
+you as the person running it. Read [LEGAL.md](LEGAL.md) before putting other people's data in it.
+
 ## Credits
 
 Inspired by the handwriting of 또딴 (Ddoddan) — see [NOTICE](NOTICE) for her books and channel and
